@@ -79,7 +79,7 @@ const handleSignup = async () => {
 }
 
 // Googleサインアップ
-const handleGoogleSignup = async () => {
+const _handleGoogleSignup = async () => {
   loading.value = true
   error.value = undefined
 
@@ -242,17 +242,17 @@ v-if="confirmPassword && password !== confirmPassword"
         <!-- OAuth（成功メッセージ表示時は非表示） -->
         <div v-if="!success">
           <!-- 区切り線 -->
-          <div class="relative my-6">
+          <!-- <div class="relative my-6">
             <div class="absolute inset-0 flex items-center">
               <div class="w-full border-t border-gray-300 dark:border-gray-600"/>
             </div>
             <div class="relative flex justify-center text-sm">
               <span class="px-2 bg-white dark:bg-gray-800 text-gray-500">または</span>
             </div>
-          </div>
+          </div> -->
 
           <!-- Googleサインアップ -->
-          <UButton
+          <!-- <UButton
             variant="outline"
             block
             :loading="loading"
@@ -260,7 +260,7 @@ v-if="confirmPassword && password !== confirmPassword"
             @click="handleGoogleSignup"
           >
             Googleで登録
-          </UButton>
+          </UButton> -->
 
           <!-- ログインリンク -->
           <div class="text-center mt-6">
