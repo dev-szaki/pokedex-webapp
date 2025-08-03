@@ -57,7 +57,7 @@ const handleLogin = async () => {
 }
 
 // Googleログイン
-const handleGoogleLogin = async () => {
+const _handleGoogleLogin = async () => {
   loading.value = true
   error.value = undefined
 
@@ -166,17 +166,17 @@ useSeoMeta({
         </form>
 
         <!-- 区切り線 -->
-        <div class="relative my-6">
+        <!-- <div class="relative my-6">
           <div class="absolute inset-0 flex items-center">
             <div class="w-full border-t border-gray-300 dark:border-gray-600"/>
           </div>
           <div class="relative flex justify-center text-sm">
             <span class="px-2 bg-white dark:bg-gray-800 text-gray-500">または</span>
           </div>
-        </div>
+        </div> -->
 
         <!-- Googleログイン -->
-        <UButton
+        <!-- <UButton
           variant="outline"
           block
           :loading="loading"
@@ -184,7 +184,7 @@ useSeoMeta({
           @click="handleGoogleLogin"
         >
           Googleでログイン
-        </UButton>
+        </UButton> -->
 
         <!-- サインアップリンク -->
         <div class="text-center mt-6">

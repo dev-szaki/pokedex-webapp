@@ -3,7 +3,6 @@ import type { NavigationMenuItem } from '@nuxt/ui'
 
 // 認証状態
 const user = useSupabaseUser()
-const supabase = useSupabaseClient()
 
 // ユーザー進捗データ（仮）
 const userProgress = ref({
@@ -12,15 +11,6 @@ const userProgress = ref({
   percentage: 29.8
 })
 
-// ログアウト処理
-const handleLogout = async () => {
-  try {
-    await supabase.auth.signOut()
-    await navigateTo('/auth/login')
-  } catch (error) {
-    console.error('ログアウトエラー:', error)
-  }
-}
 
 // メニューアイテム
 const items = computed<NavigationMenuItem[][]>(() => [
@@ -105,7 +95,7 @@ const items = computed<NavigationMenuItem[][]>(() => [
     {
       label: 'ログアウト',
       icon: 'i-lucide-log-out',
-      click: handleLogout,
+      to: '/auth/logout',
       description: 'アカウントからログアウト'
     }
   ]
